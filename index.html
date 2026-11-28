@@ -9,6 +9,19 @@
 <body>
   <div id="app"></div>
 
+  <!-- Скрипт для отлова ошибок -->
+  <script>
+    window.onerror = function(message, source, lineno, colno, error) {
+      document.getElementById("app").innerHTML = `
+        <div style="color: #ff6b6b; padding: 20px; font-family: monospace; background: #222; border: 2px solid #ff6b6b; border-radius: 10px; margin: 20px;">
+          <h3 style="margin-bottom: 10px;">⚠️ Ошибка:</h3>
+          <p style="word-break: break-all;">${message}</p>
+          <p style="font-size: 12px; color: #aaa; margin-top: 10px;">Файл: ${source}<br>Строка: ${lineno}</p>
+        </div>
+      `;
+    };
+  </script>
+
   <script src="js/data.js"></script>
   <script src="js/state.js"></script>
   <script src="js/farm.js"></script>
@@ -16,11 +29,21 @@
   <script src="js/ui.js"></script>
 
   <script>
-    let state = loadGame();
-    if (!state || !state.registered) {
-      renderRegistration();
-    } else {
-      renderMain(state);
+    try {
+      let state = loadGame();
+      if (!state || !state.registered) {
+        renderRegistration();
+      } else {
+        renderMain(state);
+      }
+    } catch (err) {
+      document.getElementById("app").innerHTML = `
+        <div style="color: #ff6b6b; padding: 20px; font-family: monospace; background: #222; border: 2px solid #ff6b6b; border-radius: 10px; margin: 20px;">
+          <h3 style="margin-bottom: 10px;">⚠️ Ошибка при запуске:</h3>
+          <p style="word-break: break-all;">${err.message}</p>
+          <p style="font-size: 12px; color: #aaa; margin-top: 10px;">Стек: ${err.stack}</p>
+        </div>
+      `;
     }
   </script>
 </body>
