@@ -4,7 +4,6 @@ function renderMain(state) {
   const monthName = crop ? MONTH_NAMES[state.field.monthIndex % 12] : "—";
   const isLastMonth = crop && state.field.monthIndex === crop.growMonths - 1;
   
-  // ВИЗУАЛИЗАЦИЯ ПОЛЯ
   let fieldStyle = "height: 130px; border-radius: 16px; border: 4px solid #2b2b2b; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 15px; box-shadow: inset 0 0 30px rgba(0,0,0,0.5), 0 6px 0 #2b2b2b; transition: all 0.5s; position: relative; overflow: hidden;";
   let fieldContent = "";
 
