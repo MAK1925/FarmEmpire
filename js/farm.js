@@ -1,4 +1,3 @@
-// Получить лучшую доступную технику
 function getBestTractor(state) {
   let best = null;
   if (state.rentedTractor) best = state.rentedTractor;
@@ -75,7 +74,6 @@ function nextMonth(state) {
   state.field.monthIndex++;
   state.field.daysLeft = DAYS_PER_MONTH;
   
-  // Пассивный доход
   if (state.myFactories) {
       state.myFactories.forEach(fId => {
           const fact = PLAYER_FACTORIES.find(f => f.id === fId);
@@ -83,7 +81,6 @@ function nextMonth(state) {
       });
   }
 
-  // Проценты по кредиту (2%)
   if (state.debt > 0) {
       state.debt += Math.floor(state.debt * 0.02);
   }
