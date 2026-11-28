@@ -4,10 +4,10 @@ function createInitialState() {
   return {
     registered: false, form: null, region: null, fieldHa: 0, farmName: "",
     money: 0, debt: 0,
-    tractors: [], // Массив купленных тракторов
-    combines: [], // Массив купленных комбайнов
-    rentedTractor: null, // Арендованный трактор
-    rentedCombine: null, // Арендованный комбайн
+    tractors: [], 
+    combines: [], 
+    rentedTractor: null, 
+    rentedCombine: null, 
     field: { crop: null, monthIndex: 0, daysLeft: DAYS_PER_MONTH, actionsDone: [], yieldModifier: 1.0, monthEvent: null },
     storage: { wheat: 0, sunflower: 0, corn: 0, soy: 0, ash: 0, sorghum: 0, flour: 0, oil: 0 },
     myFactories: []
